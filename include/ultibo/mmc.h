@@ -1835,7 +1835,7 @@ struct _MMC_CARD_SPECIFIC_DATA
 {
 	// Card Values
 	uint8_t csdstructure; ///< CSD structure version
-	uint8_t specversion; ///< System specification version
+	uint8_t specversion; ///< System specification version (MMC/eMMC Only)
 	//uint8_t taac; // Data read access-time-1
 	//uint8_t nsac; // Data read access-time-2 in CLK cycles (NSAC*100)
 	//uint8_t transferspeed; // Max. data transfer rate
@@ -1854,17 +1854,17 @@ struct _MMC_CARD_SPECIFIC_DATA
 	MMC_CARD_SPECIFIC_ERASE_DATA erase; ///< Erase group details
 	uint8_t writeprotectgroupsize; ///< Write protect group size
 	BOOL writeprotectgroupenable; ///< Write protect group enable
-	uint8_t defaultecc; ///< Manufacturer default ECC
+	uint8_t defaultecc; ///< Manufacturer default ECC (MMC/eMMC Only)
 	uint8_t readtowritefactor; ///< Write speed factor
 	uint8_t writeblocklength; ///< Max. write data block length
 	BOOL writeblockpartial; ///< Partial blocks for write allowed
-	BOOL contentprotectapplication; ///< Content protection application
+	BOOL contentprotectapplication; ///< Content protection application (MMC/eMMC Only)
 	uint8_t fileformatgroup; ///< File format group
 	BOOL copyflag; ///< Copy flag
 	BOOL permanentwriteprotect; ///< Permanent write protection
 	BOOL temporarywriteprotect; ///< Temporary write protection
 	uint8_t fileformat; ///< File format
-	uint8_t ecc; ///< ECC code
+	uint8_t ecc; ///< ECC code (MMC/eMMC Only)
 	uint8_t crc; ///< CRC
 	// Calculated Values
 	uint32_t dataaccesstime; ///< In Nanoseconds
@@ -2094,6 +2094,7 @@ struct _MMC_DEVICE
 	SD_STATUS_DATA sdstatusdata;
 	SD_SWITCH_DATA sdswitchdata;
 	SD_CONFIGURATION_DATA sdconfigurationdata;
+    char *serialnumber; ///< Product Serial Number from Card Identification Data (CID)
 	// SDIO Properties
 	SDIO_CCCR *cccr; ///< SDIO Common Card Register Information
 	SDIO_CIS *cis; ///< SDIO Common CIS (Card Information Structure) Information
